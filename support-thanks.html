@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root { --gold: #f4c06e; --gold-dim: rgba(244,192,110,0.08); --gold-line: rgba(244,192,110,0.25); }
+    .thanks-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 5%;
+    }
+    .thanks-glow {
+      position: fixed;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(244,192,110,0.07), transparent 65%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .thanks-icon {
+      font-size: 72px;
+      margin-bottom: 24px;
+      animation: popIn 0.6s var(--ease) both;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.15); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .thanks-card {
+      background: var(--card);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      max-width: 540px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+      animation: fadeUp 0.8s 0.3s var(--ease) both;
+    }
+    .thanks-card h1 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+    .thanks-card h1 em { color: var(--gold); font-style: normal; }
+    .thanks-card p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
+    .thanks-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-line);
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+    .thanks-links {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .countdown-text {
+      font-size: 12px;
+      color: rgba(255,255,255,0.2);
+      margin-top: 24px;
+    }
+    #countdown { color: var(--gold); font-weight: 700; }
+  </style>
+</head>
+<body>
+<div class="thanks-glow"></div>
+<div class="thanks-page">
+  <div class="thanks-icon">💛</div>
+  <div class="thanks-card">
+    <div class="thanks-badge">♥ Support Received</div>
+    <h1>Thank you for<br>keeping this <em>free.</em></h1>
+    <p>Your support means the world. Every contribution goes directly into building better tools, more resources, and a platform that helps every South African student succeed.</p>
+    <p style="font-size:13px;color:rgba(255,255,255,0.15);margin-bottom:24px;">We won't forget this. The students who use this platform won't either.</p>
+    <div class="thanks-links">
+      <a href="tools.html" class="btn btn-primary">Use the APS Calculator</a>
+      <a href="index.html" class="btn btn-outline">Back to Home</a>
+    </div>
+    <p class="countdown-text">Redirecting to home in <span id="countdown">10</span>s</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  let t = 10;
+  const cd = document.getElementById('countdown');
+  const interval = setInterval(() => {
+    t--;
+    cd.textContent = t;
+    if (t <= 0) {
+      clearInterval(interval);
+      window.location.href = 'index.html';
+    }
+  }, 1000);
+</script>
+</body>
+</html>

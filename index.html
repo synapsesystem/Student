@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hub — Study Smarter. Pass Easier.</title>
+  <meta name="description" content="Free tools, notes, and resources built for South African students. APS calculator, career matching, CAPS curriculum, bursaries and more.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="resources.html" onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge"><div class="badge-dot"></div>Built for South African Students · 100% Free</div>
+  <h1>Study smarter.<br><em>Pass easier.</em></h1>
+  <p class="hero-sub">Free tools, notes, and resources built for students.<br>Everything you need to succeed — all in one place.</p>
+  <div class="hero-btns">
+    <a href="study.html" class="btn btn-primary">Start Studying</a>
+    <a href="tools.html" class="btn btn-outline">Explore Tools</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="stats-section">
+  <div class="stats-grid reveal">
+    <div class="stat">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Study Tips</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Bursaries Listed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Career Paths</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Free</div>
+      <div class="stat-label">Always</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS SECTION -->
+<section class="problems-section">
+  <div class="problems-inner">
+    <div class="reveal">
+      <span class="label">Why Student Hub Exists</span>
+      <h2 class="section-title">We know the struggle.</h2>
+      <p class="section-sub">South African students face real challenges. We built Student Hub to solve them.</p>
+    </div>
+    <div class="problems-grid reveal">
+      <div class="problem-card">
+        <span class="problem-icon">😰</span>
+        <h3>Exam stress & confusion</h3>
+        <p>Not knowing what to study or how to prepare — we give you a clear, simple roadmap.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">🔍</span>
+        <h3>Don't know your APS?</h3>
+        <p>Our APS calculator tells you exactly what you qualify for and where you can apply.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">💸</span>
+        <h3>Can't afford university?</h3>
+        <p>We list bursaries, NSFAS info, learnerships and TVET options — all in one place.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">🤷</span>
+        <h3>Unsure about your career?</h3>
+        <p>Our career matching tool connects your APS score to real study opportunities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE OFFER -->
+<section class="features-section" id="features">
+  <div class="features-inner">
+    <div class="reveal">
+      <span class="label">What's Inside</span>
+      <h2 class="section-title">Everything You Need</h2>
+      <p class="section-sub">Six powerful sections to help you study, plan, and succeed as a South African student.</p>
+    </div>
+    <div class="features-grid reveal">
+      <a href="curriculum.html" class="feature-card">
+        <span class="feature-icon">🇿🇦</span>
+        <h3>CAPS Curriculum</h3>
+        <p>Subject notes, topics, and resources mapped directly to the SA CAPS framework — Grade 8–12.</p>
+        <span class="feature-link">Explore →</span>
+      </a>
+      <a href="opportunities.html" class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <h3>Opportunities</h3>
+        <p>Universities, bursaries, learnerships, and TVET colleges — with application requirements explained.</p>
+        <span class="feature-link">Explore →</span>
+      </a>
+      <a href="study.html" class="feature-card">
+        <span class="feature-icon">📚</span>
+        <h3>Study Guide</h3>
+        <p>Study tips, timetable templates, and exam preparation strategies that top students use.</p>
+        <span class="feature-link">Explore →</span>
+      </a>
+      <a href="tools.html" class="feature-card">
+        <span class="feature-icon">🛠</span>
+        <h3>Student Tools</h3>
+        <p>APS Calculator + Career Matching System. Enter your marks, see your options instantly.</p>
+        <span class="feature-link">Explore →</span>
+      </a>
+      <a href="motivation.html" class="feature-card">
+        <span class="feature-icon">🔥</span>
+        <h3>Motivation</h3>
+        <p>Daily quotes, winning habits, and discipline advice to keep you going when it's hard.</p>
+        <span class="feature-link">Explore →</span>
+      </a>
+      <a href="resources.html" class="feature-card">
+        <span class="feature-icon">🔗</span>
+        <h3>Resources</h3>
+        <p>Past papers, free textbooks, video lessons, and learning platforms — all free and curated.</p>
+        <span class="feature-link">Explore →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- APS FEATURE HIGHLIGHT -->
+<section class="aps-highlight reveal">
+  <div class="aps-highlight-inner">
+    <div class="aps-highlight-text">
+      <span class="label">Featured Tool</span>
+      <h2 class="section-title">APS Calculator + Career Matcher</h2>
+      <p>Enter your subject marks. Get your APS score instantly. Then see which careers and institutions you qualify for — matched by strong fit, possible fit, and reach options.</p>
+      <div style="margin-top: 8px; margin-bottom: 32px;">
+        <div class="aps-flow-step"><span>1</span> Enter your marks per subject</div>
+        <div class="aps-flow-step"><span>2</span> Calculate your APS score</div>
+        <div class="aps-flow-step"><span>3</span> See matching careers & institutions</div>
+      </div>
+      <a href="tools.html" class="btn btn-primary">Calculate My APS →</a>
+    </div>
+    <div class="aps-highlight-visual">
+      <div class="aps-card-preview">
+        <div class="aps-card-score">
+          <div class="aps-score-num">32</div>
+          <div class="aps-score-label">Your APS Score</div>
+        </div>
+        <div class="aps-match-preview">
+          <div class="match-row strong">
+            <span class="match-dot"></span>
+            <div>
+              <strong>BSc Engineering</strong>
+              <p>University of Pretoria · Min APS: 30</p>
+            </div>
+            <span class="match-tag">Strong Match</span>
+          </div>
+          <div class="match-row possible">
+            <span class="match-dot possible-dot"></span>
+            <div>
+              <strong>BCom Accounting</strong>
+              <p>North-West University · Min APS: 28</p>
+            </div>
+            <span class="match-tag possible-tag">Possible</span>
+          </div>
+          <div class="match-row reach">
+            <span class="match-dot reach-dot"></span>
+            <div>
+              <strong>Bachelor of Medicine</strong>
+              <p>Wits University · Min APS: 36</p>
+            </div>
+            <span class="match-tag reach-tag">Reach</span>
+          </div>
+        </div>
+        <p class="aps-disclaimer">APS requirements vary by institution. Always check official websites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STREAK BANNER -->
+<div style="padding: 0 5% 80px;">
+  <div class="streak-banner reveal" id="streak-banner">
+    <div class="streak-flame">🔥</div>
+    <div>
+      <div class="streak-num" id="streak-count">0</div>
+      <div class="streak-label">Day Streak</div>
+    </div>
+    <div class="streak-msg" id="streak-msg">Visit daily to build your streak!</div>
+    <a href="study.html" class="btn btn-outline" style="margin-left:auto;font-size:12px;padding:8px 18px;">Start Studying →</a>
+  </div>
+</div>
+
+<!-- QUOTE BANNER -->
+<section class="quote-banner reveal">
+  <blockquote>"Your future is created by what you do <em>today</em>, not tomorrow."</blockquote>
+  <p class="quote-author">— Student Hub</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="study.html">Study</a>
+      <a href="tools.html">Tools</a>
+      <a href="motivation.html">Motivation</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub &nbsp;·&nbsp; Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
