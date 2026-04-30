@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="resources.html" onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="tools.html" class="active">Tools</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <span class="label">Student Tools</span>
+  <h1 class="section-title">APS Calculator &amp; Career Matcher</h1>
+  <p class="section-sub" style="max-width:640px;">This tool calculates your APS score based on your marks. Enter your subjects and percentages to see your score and explore study opportunities available to you.</p>
+</div>
+
+<!-- APS CALCULATOR -->
+<section style="padding: 0 5% 60px;">
+  <div style="max-width:860px; margin:0 auto;">
+
+    <div class="tools-intro-box reveal">
+      <div class="tools-intro-icon">🧮</div>
+      <div>
+        <h3>How APS is Calculated</h3>
+        <p>Your Admission Point Score (APS) is calculated by converting your percentage in each subject to a point value (1–7) and adding them up. Life Orientation counts as half. Most universities require an APS between 20 and 40 depending on the course.</p>
+      </div>
+    </div>
+
+    <div class="aps-calculator-wrap reveal">
+      <div class="aps-calc-header">
+        <span class="label">Step 1</span>
+        <h2 style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--white);margin-bottom:4px;">Enter Your Subjects & Marks</h2>
+        <p style="font-size:13px;color:var(--muted);">Enter your percentage for each subject. You need at least 6 subjects.</p>
+      </div>
+
+      <div class="aps-subjects-grid" id="aps-subjects">
+        <!-- Rows injected by JS -->
+      </div>
+
+      <button class="btn btn-outline" onclick="addSubjectRow()" style="margin-top:12px;width:100%;border-style:dashed;">+ Add Another Subject</button>
+
+      <div class="aps-calc-actions">
+        <button class="btn btn-primary" onclick="calculateAPS()" style="flex:1;">Calculate My APS Score →</button>
+        <button class="btn btn-outline" onclick="resetAPS()">Reset</button>
+      </div>
+    </div>
+
+    <!-- APS RESULT -->
+    <div class="aps-result-wrap reveal" id="aps-result" style="display:none;">
+      <div class="aps-result-score">
+        <div class="aps-result-num" id="aps-result-num">0</div>
+        <div class="aps-result-label">Your APS Score</div>
+        <div class="aps-result-band" id="aps-result-band"></div>
+      </div>
+      <div class="aps-result-breakdown" id="aps-result-breakdown"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CAREER MATCHING -->
+<section style="padding: 0 5% 100px;" id="career-section">
+  <div style="max-width:1100px; margin:0 auto;">
+
+    <div class="reveal" id="career-intro">
+      <span class="label">Step 2 — Career Matching</span>
+      <h2 class="section-title">Your Career Opportunities</h2>
+      <p class="section-sub">Based on your APS score, here are your career and study options — sorted by fit level.</p>
+    </div>
+
+    <!-- MATCH TABS -->
+    <div class="match-tabs reveal" id="match-tabs" style="display:none;">
+      <button class="match-tab active" data-tab="strong" onclick="switchMatchTab('strong')">✅ Strong Match</button>
+      <button class="match-tab" data-tab="possible" onclick="switchMatchTab('possible')">🔆 Possible Match</button>
+      <button class="match-tab" data-tab="reach" onclick="switchMatchTab('reach')">🚀 Reach Options</button>
+      <button class="match-tab" data-tab="all" onclick="switchMatchTab('all')">All Careers</button>
+    </div>
+
+    <div id="career-results" class="career-results-grid reveal"></div>
+
+    <!-- DEFAULT STATE (before calculation) -->
+    <div id="career-default" class="career-default-state reveal">
+      <div class="career-default-icon">🎯</div>
+      <h3>Calculate your APS first</h3>
+      <p>Enter your marks above and click "Calculate My APS Score" to see personalised career matches and the institutions that offer those programmes.</p>
+      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="btn btn-outline" style="margin-top:20px;">Go to Calculator ↑</a>
+    </div>
+
+    <div class="aps-disclaimer-box reveal">
+      <span>⚠️</span>
+      <p><strong>Important:</strong> APS requirements differ by institution. Always check official university and college websites before applying. Requirements can change year to year.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="study.html">Study</a>
+      <a href="tools.html">Tools</a>
+      <a href="motivation.html">Motivation</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub &nbsp;·&nbsp; Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+<script>
+// ===========================
+// APS CALCULATOR & CAREER MATCHER
+// ===========================
+
+const APS_SCALE = [
+  { min: 80, points: 7 },
+  { min: 70, points: 6 },
+  { min: 60, points: 5 },
+  { min: 50, points: 4 },
+  { min: 40, points: 3 },
+  { min: 30, points: 2 },
+  { min: 0,  points: 1 },
+];
+
+const DEFAULT_SUBJECTS = [
+  { name: 'Mathematics', lo: false },
+  { name: 'English (Home Language)', lo: false },
+  { name: 'Physical Sciences', lo: false },
+  { name: 'Life Sciences', lo: false },
+  { name: 'Geography', lo: false },
+  { name: 'Life Orientation', lo: true },
+];
+
+const CAREERS = [
+  {
+    title: 'BSc Engineering',
+    icon: '⚙️',
+    minAPS: 30,
+    subjects: ['Mathematics', 'Physical Sciences'],
+    institutions: [
+      { name: 'University of Pretoria', url: 'https://www.up.ac.za' },
+      { name: 'University of Johannesburg', url: 'https://www.uj.ac.za' },
+      { name: 'Wits University', url: 'https://www.wits.ac.za' },
+      { name: 'North-West University', url: 'https://www.nwu.ac.za' },
+    ],
+    category: 'Engineering & Technology',
+  },
+  {
+    title: 'BCom Accounting',
+    icon: '📊',
+    minAPS: 26,
+    subjects: ['Mathematics', 'English'],
+    institutions: [
+      { name: 'University of Pretoria', url: 'https://www.up.ac.za' },
+      { name: 'North-West University', url: 'https://www.nwu.ac.za' },
+      { name: 'UNISA', url: 'https://www.unisa.ac.za' },
+      { name: 'University of Johannesburg', url: 'https://www.uj.ac.za' },
+    ],
+    category: 'Business & Finance',
+  },
+  {
+    title: 'Bachelor of Medicine (MBChB)',
+    icon: '🏥',
+    minAPS: 36,
+    subjects: ['Mathematics', 'Physical Sciences', 'Life Sciences'],
+    institutions: [
+      { name: 'Wits University', url: 'https://www.wits.ac.za' },
+      { name: 'University of Pretoria', url: 'https://www.up.ac.za' },
+    ],
+    category: 'Health Sciences',
+  },
+  {
+    title: 'BSc Computer Science / IT',
+    icon: '💻',
+    minAPS: 28,
+    subjects: ['Mathematics', 'English'],
+    institutions: [
+      { name: 'University of Pretoria', url: 'https://www.up.ac.za' },
+      { name: 'University of Johannesburg', url: 'https://www.uj.ac.za' },
+      { name: 'Tshwane University of Technology', url: 'https://www.tut.ac.za' },
+      { name: 'UNISA', url: 'https://www.unisa.ac.za' },
+    ],
+    category: 'Engineering & Technology',
+  },
+  {
+    title: 'Bachelor of Education (BEd)',
+    icon: '🎓',
+    minAPS: 24,
+    subjects: ['English'],
+    institutions: [
+      { name: 'North-West University', url: 'https://www.nwu.ac.za' },
+      { name: 'UNISA', url: 'https://www.unisa.ac.za' },
+      { name: 'University of Johannesburg', url: 'https://www.uj.ac.za' },
+    ],
+    category: 'Education',
+  },
+  {
+    title: 'Diploma in Engineering (TVET / TUT)',
+    icon: '🔧',
+    minAPS: 20,
+    subjects: ['Mathematics or Technical Maths'],
+    institutions: [
+      { name: 'Tshwane University of Technology', url: 'https://www.tut.ac.za' },
+      { name: 'TVET Colleges (nationwide)', url: 'https://www.dhet.gov.za' },
+    ],
+    category: 'Engineering & Technology',
+  },
+  {
+    title: 'BSc Nursing / Health Sciences',
+    icon: '💊',
+    minAPS: 26,
+    subjects: ['Life Sciences', 'English'],
+    institutions: [
+      { name: 'University of Johannesburg', url: 'https://www.uj.ac.za' },
+      { name: 'North-West University', url: 'https://www.nwu.ac.za' },
+      { name: 'UNISA', url: 'https://www.unisa.ac.za' },
+    ],
+    category: 'Health Sciences',
+  },
+  {
+    title: 'BA Law / LLB',
+    icon: '⚖️',
+    minAPS: 28,
+    subjects: ['English', 'History or equivalent'],
+    institutions: [
+      { name: 'University of Pretoria', url: 'https://www.up.ac.za' },
+      { name: 'North-West University', url: 'https://www.nwu.ac.za' },
+      { name: 'UNISA', url: 'https://www.unisa.ac.za' },
+    ],
+    category: 'Law & Social Sciences',
+  },
+  {
+    title: 'BCom Marketing / Management',
+    icon: '📈',
+    minAPS: 24,
+    subjects: ['English', 'Mathematics or Maths Literacy'],
+    institutions: [
+      { name: 'University of Johannesburg', url: 'https://www.uj.ac.za' },
+      { name: 'North-West University', url: 'https://www.nwu.ac.za' },
+      { name: 'UNISA', url: 'https://www.unisa.ac.za' },
+    ],
+    category: 'Business & Finance',
+  },
+  {
+    title: 'National Diploma (TVET)',
+    icon: '🏫',
+    minAPS: 16,
+    subjects: ['English'],
+    institutions: [
+      { name: 'TVET Colleges (nationwide)', url: 'https://www.dhet.gov.za' },
+      { name: 'Tshwane University of Technology', url: 'https://www.tut.ac.za' },
+    ],
+    category: 'TVET / Vocational',
+  },
+  {
+    title: 'BSc Architecture',
+    icon: '🏛️',
+    minAPS: 30,
+    subjects: ['Mathematics', 'English'],
+    institutions: [
+      { name: 'University of Pretoria', url: 'https://www.up.ac.za' },
+      { name: 'University of Johannesburg', url: 'https://www.uj.ac.za' },
+    ],
+    category: 'Engineering & Technology',
+  },
+  {
+    title: 'BA Social Work / Psychology',
+    icon: '🤝',
+    minAPS: 22,
+    subjects: ['English'],
+    institutions: [
+      { name: 'North-West University', url: 'https://www.nwu.ac.za' },
+      { name: 'UNISA', url: 'https://www.unisa.ac.za' },
+      { name: 'University of Johannesburg', url: 'https://www.uj.ac.za' },
+    ],
+    category: 'Law & Social Sciences',
+  },
+];
+
+// -- Build default subject rows
+function buildDefaultSubjects() {
+  const container = document.getElementById('aps-subjects');
+  container.innerHTML = '';
+  DEFAULT_SUBJECTS.forEach((s, i) => addSubjectRow(s.name, s.lo));
+}
+
+let rowCount = 0;
+function addSubjectRow(name = '', lo = false) {
+  const container = document.getElementById('aps-subjects');
+  const id = 'row-' + rowCount++;
+  const row = document.createElement('div');
+  row.className = 'aps-subject-row';
+  row.id = id;
+  row.innerHTML = `
+    <input type="text" placeholder="Subject name" class="aps-input aps-name" value="${name}" />
+    <input type="number" placeholder="%" min="0" max="100" class="aps-input aps-pct" />
+    <div class="aps-lo-toggle" title="Life Orientation (half weight)">
+      <input type="checkbox" id="lo-${id}" class="aps-lo-cb" ${lo ? 'checked' : ''} />
+      <label for="lo-${id}" style="font-size:11px;color:var(--muted);cursor:pointer;">LO</label>
+    </div>
+    <button onclick="document.getElementById('${id}').remove()" class="aps-remove-row" title="Remove">✕</button>
+  `;
+  container.appendChild(row);
+}
+
+function getPoints(pct) {
+  for (const band of APS_SCALE) {
+    if (pct >= band.min) return band.points;
+  }
+  return 1;
+}
+
+function calculateAPS() {
+  const rows = document.querySelectorAll('.aps-subject-row');
+  let total = 0;
+  let breakdown = [];
+  let valid = true;
+
+  rows.forEach(row => {
+    const nameEl = row.querySelector('.aps-name');
+    const pctEl  = row.querySelector('.aps-pct');
+    const loEl   = row.querySelector('.aps-lo-cb');
+    const name   = nameEl.value.trim() || 'Subject';
+    const pct    = parseFloat(pctEl.value);
+    const isLO   = loEl.checked;
+
+    if (isNaN(pct) || pct < 0 || pct > 100) {
+      pctEl.style.borderColor = 'rgba(255,80,80,0.6)';
+      valid = false;
+      return;
+    }
+    pctEl.style.borderColor = '';
+
+    const pts = getPoints(pct);
+    const weighted = isLO ? pts * 0.5 : pts;
+    total += weighted;
+    breakdown.push({ name, pct, pts, weighted, isLO });
+  });
+
+  if (!valid) {
+    showToast('Please enter valid marks (0–100) for all subjects.', 'error');
+    return;
+  }
+
+  if (breakdown.length < 4) {
+    showToast('Please enter at least 4 subjects.', 'error');
+    return;
+  }
+
+  total = Math.round(total * 10) / 10;
+
+  // Show result
+  const resultWrap = document.getElementById('aps-result');
+  resultWrap.style.display = 'flex';
+  document.getElementById('aps-result-num').textContent = total;
+
+  let band = '';
+  if (total >= 35) band = '<span style="color:#00e676;">Excellent — Wide range of options</span>';
+  else if (total >= 28) band = '<span style="color:#7ec8e3;">Good — Strong university options</span>';
+  else if (total >= 22) band = '<span style="color:#f4c06e;">Fair — Universities + Diploma options</span>';
+  else band = '<span style="color:var(--muted);">Start with TVET or Diploma programmes</span>';
+  document.getElementById('aps-result-band').innerHTML = band;
+
+  let bdHTML = breakdown.map(b => `
+    <div class="aps-breakdown-row">
+      <span class="abd-name">${b.name}${b.isLO ? ' <em style="color:var(--muted);font-size:10px;">(LO)</em>' : ''}</span>
+      <span class="abd-pct">${b.pct}%</span>
+      <span class="abd-pts">${b.pts} pts${b.isLO ? ' × 0.5' : ''}</span>
+      <span class="abd-weighted" style="color:var(--green);">${b.weighted}</span>
+    </div>
+  `).join('');
+  bdHTML += `<div class="aps-breakdown-total"><span>Total APS</span><span style="color:var(--green);font-size:20px;font-weight:800;">${total}</span></div>`;
+  document.getElementById('aps-result-breakdown').innerHTML = bdHTML;
+
+  // Career match
+  runCareerMatch(total);
+
+  // Scroll to results
+  setTimeout(() => {
+    resultWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+}
+
+function runCareerMatch(aps) {
+  const tabs = document.getElementById('match-tabs');
+  const defaultState = document.getElementById('career-default');
+  tabs.style.display = 'flex';
+  defaultState.style.display = 'none';
+
+  const strong   = CAREERS.filter(c => aps >= c.minAPS && aps - c.minAPS >= 2);
+  const possible = CAREERS.filter(c => aps >= c.minAPS && aps - c.minAPS < 2);
+  const reach    = CAREERS.filter(c => aps < c.minAPS && c.minAPS - aps <= 8);
+
+  window._careerData = { strong, possible, reach, all: CAREERS, aps };
+  switchMatchTab('strong');
+
+  setTimeout(() => {
+    document.getElementById('career-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 600);
+}
+
+function switchMatchTab(tab) {
+  document.querySelectorAll('.match-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+
+  const { strong, possible, reach, all, aps } = window._careerData || {};
+  let careers = tab === 'strong' ? strong : tab === 'possible' ? possible : tab === 'reach' ? reach : all;
+  renderCareers(careers, tab, aps);
+}
+
+function renderCareers(list, tab, aps) {
+  const container = document.getElementById('career-results');
+  if (!list || list.length === 0) {
+    container.innerHTML = `<div class="career-empty"><span>🔍</span><p>No ${tab} matches. Try other tabs or work toward a higher APS score.</p></div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(c => {
+    const diff = c.minAPS - aps;
+    const badge = aps >= c.minAPS
+      ? (aps - c.minAPS >= 2 ? '<span class="career-badge strong-b">Strong Match</span>' : '<span class="career-badge possible-b">Possible</span>')
+      : `<span class="career-badge reach-b">Need ${diff} more APS</span>`;
+
+    const institutions = c.institutions.map(i =>
+      `<a href="${i.url}" target="_blank" class="inst-chip">${i.name} →</a>`
+    ).join('');
+
+    const subjects = c.subjects.map(s => `<span class="subj-chip">${s}</span>`).join('');
+
+    return `
+      <div class="career-card">
+        <div class="career-card-top">
+          <span class="career-icon">${c.icon}</span>
+          <div class="career-info">
+            <h3>${c.title}</h3>
+            <span class="career-category">${c.category}</span>
+          </div>
+          ${badge}
+        </div>
+        <div class="career-meta">
+          <div class="career-meta-row">
+            <span class="career-meta-label">Min APS</span>
+            <span class="career-meta-val" style="color:var(--green);font-weight:700;">${c.minAPS}</span>
+          </div>
+          <div class="career-meta-row">
+            <span class="career-meta-label">Required Subjects</span>
+            <div class="career-chips">${subjects}</div>
+          </div>
+          <div class="career-meta-row">
+            <span class="career-meta-label">Institutions</span>
+            <div class="career-chips">${institutions}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function resetAPS() {
+  buildDefaultSubjects();
+  document.getElementById('aps-result').style.display = 'none';
+  document.getElementById('match-tabs').style.display = 'none';
+  document.getElementById('career-results').innerHTML = '';
+  document.getElementById('career-default').style.display = 'block';
+  window._careerData = null;
+}
+
+// Toast helper (fallback if script.js doesn't define it)
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.className = 'show' + (type === 'error' ? ' toast-error' : '');
+  setTimeout(() => t.className = '', 3000);
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', buildDefaultSubjects);
+</script>
+</body>
+</html>

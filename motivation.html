@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivation — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="resources.html" onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="motivation.html" class="active">Motivation</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- MOTIVATION HERO -->
+<div style="padding: 0 5%;">
+  <div class="motivation-hero">
+    <span class="label">Stay Fired Up</span>
+    <h1 class="section-title">Daily Motivation</h1>
+    <p class="section-sub">Discipline. Mindset. Encouragement. Everything you need to keep going.</p>
+
+    <!-- QUOTE CARD -->
+    <div class="quote-card reveal">
+      <p id="quote-text">Discipline is the bridge between goals and accomplishment.</p>
+      <p id="quote-author">— Jim Rohn</p>
+    </div>
+
+    <div class="quote-actions reveal">
+      <button class="btn btn-primary" onclick="newQuote()">🔥 New Quote</button>
+      <button class="btn btn-outline" onclick="copyQuote()">📋 Copy</button>
+      <button class="btn btn-outline" onclick="shareQuote()">🐦 Share</button>
+    </div>
+  </div>
+</div>
+
+<!-- DISCIPLINE SECTION -->
+<section style="padding: 0 5% 80px;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal">
+      <span class="label">The Real Secret</span>
+      <h2 class="section-title">Study Discipline</h2>
+      <p class="section-sub">Motivation fades. Discipline stays. Here's how to build it.</p>
+    </div>
+
+    <div class="discipline-grid reveal">
+
+      <div class="discipline-card">
+        <div class="disc-number">01</div>
+        <h3>Show Up Every Day</h3>
+        <p>You don't have to be perfect. You just have to show up. Even 30 minutes of studying beats zero. Consistency over intensity — always.</p>
+      </div>
+
+      <div class="discipline-card">
+        <div class="disc-number">02</div>
+        <h3>Start Before You're Ready</h3>
+        <p>Waiting to "feel like it" is how students fail. Open the book first. Motivation follows action — not the other way around.</p>
+      </div>
+
+      <div class="discipline-card">
+        <div class="disc-number">03</div>
+        <h3>Remove What Tempts You</h3>
+        <p>Put your phone in another room. Tell your friends you're studying. Make it easier to study than to get distracted.</p>
+      </div>
+
+      <div class="discipline-card">
+        <div class="disc-number">04</div>
+        <h3>Set Tiny Daily Goals</h3>
+        <p>"Study Maths" is too vague. "Complete 10 algebra questions" is a goal. Small wins build momentum. Do it daily.</p>
+      </div>
+
+      <div class="discipline-card">
+        <div class="disc-number">05</div>
+        <h3>Track Your Progress</h3>
+        <p>Mark off every day you study. Seeing the streak grow makes you not want to break it. Progress is motivating.</p>
+      </div>
+
+      <div class="discipline-card">
+        <div class="disc-number">06</div>
+        <h3>Remember Your Why</h3>
+        <p>Write down why you're studying — your dream career, your family, your future. Read it when you want to quit.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MINDSET SECTION -->
+<section style="padding: 0 5% 80px; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div style="max-width:1100px; margin:0 auto; padding-top: 60px;">
+    <div class="reveal">
+      <span class="label">Think Differently</span>
+      <h2 class="section-title">Mindset Shifts That Change Everything</h2>
+      <p class="section-sub">How you think determines how far you go.</p>
+    </div>
+
+    <div class="mindset-list reveal">
+
+      <div class="mindset-item">
+        <div class="mindset-icon">💭</div>
+        <div>
+          <h3>Stop saying "I'm not smart enough"</h3>
+          <p>Intelligence is built, not born. Every expert was once a beginner. You can learn anything with consistent effort and the right resources.</p>
+        </div>
+      </div>
+
+      <div class="mindset-item">
+        <div class="mindset-icon">⚡</div>
+        <div>
+          <h3>Failure is data, not defeat</h3>
+          <p>Getting a question wrong in a past paper is not failure — it tells you exactly what to fix. Use your mistakes as a roadmap, not a reason to quit.</p>
+        </div>
+      </div>
+
+      <div class="mindset-item">
+        <div class="mindset-icon">🎯</div>
+        <div>
+          <h3>Compare yourself to yesterday, not others</h3>
+          <p>Someone else's APS score is not your business. Focus on your own improvement — 1% better every day adds up to something massive.</p>
+        </div>
+      </div>
+
+      <div class="mindset-item">
+        <div class="mindset-icon">🌱</div>
+        <div>
+          <h3>Your circumstances don't define your ceiling</h3>
+          <p>Many of South Africa's most successful people came from townships, rural areas, and broken homes. Where you start is not where you end.</p>
+        </div>
+      </div>
+
+      <div class="mindset-item">
+        <div class="mindset-icon">🔑</div>
+        <div>
+          <h3>Education is the one thing no one can take from you</h3>
+          <p>A qualification, a skill, knowledge — once you have it, it's yours forever. Invest in yourself now. The returns come for the rest of your life.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ENCOURAGING MESSAGES -->
+<section style="padding: 60px 5% 80px;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal">
+      <span class="label">You've Got This</span>
+      <h2 class="section-title">For When It Gets Hard</h2>
+      <p class="section-sub">Read these when you feel like giving up.</p>
+    </div>
+
+    <div class="encouragement-grid reveal">
+
+      <div class="encourage-card">
+        <span class="encourage-emoji">😤</span>
+        <p>"Everyone who made it felt like quitting at some point. The difference is they didn't."</p>
+      </div>
+
+      <div class="encourage-card">
+        <span class="encourage-emoji">📖</span>
+        <p>"You are not behind. You are exactly where you need to be for where you're going."</p>
+      </div>
+
+      <div class="encourage-card">
+        <span class="encourage-emoji">💪</span>
+        <p>"Hard work in silence is the most powerful thing. Let your results do the talking."</p>
+      </div>
+
+      <div class="encourage-card">
+        <span class="encourage-emoji">🏆</span>
+        <p>"Your matric results are not the end of the road. They're the beginning of a choice."</p>
+      </div>
+
+      <div class="encourage-card">
+        <span class="encourage-emoji">🌟</span>
+        <p>"Someone in your family is waiting to see you succeed. Don't let them down — or yourself."</p>
+      </div>
+
+      <div class="encourage-card">
+        <span class="encourage-emoji">🚀</span>
+        <p>"One more past paper. One more chapter. One more day. That's all it takes — do it again tomorrow."</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WINNING HABITS -->
+<section style="padding: 0 5% 100px;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal">
+      <span class="label">Build Your Foundation</span>
+      <h2 class="section-title">Winning Daily Habits</h2>
+      <p class="section-sub">Motivation gets you started. Habits keep you going. Build these into your routine.</p>
+    </div>
+    <div class="habit-grid reveal">
+
+      <div class="habit-card">
+        <span class="habit-icon">⏰</span>
+        <h3>Wake Up Early</h3>
+        <p>The first hour of your day sets the tone. Own your morning before the world demands your attention.</p>
+      </div>
+
+      <div class="habit-card">
+        <span class="habit-icon">📓</span>
+        <h3>Daily Journaling</h3>
+        <p>Write 3 things you're grateful for and 1 study goal for the day. 5 minutes. Builds clarity over time.</p>
+      </div>
+
+      <div class="habit-card">
+        <span class="habit-icon">📵</span>
+        <h3>Phone-Free Mornings</h3>
+        <p>Don't touch your phone for the first 30 minutes. Protect your focus and set intentions first.</p>
+      </div>
+
+      <div class="habit-card">
+        <span class="habit-icon">🏃</span>
+        <h3>Move Daily</h3>
+        <p>Even 20 minutes of walking improves mood, memory, and concentration. Train your body and brain.</p>
+      </div>
+
+      <div class="habit-card">
+        <span class="habit-icon">📚</span>
+        <h3>Read 10 Pages a Day</h3>
+        <p>10 pages daily = 12+ books a year. Read about your field or people who built something from nothing.</p>
+      </div>
+
+      <div class="habit-card">
+        <span class="habit-icon">🌙</span>
+        <h3>Consistent Sleep</h3>
+        <p>Sleep at the same time every night. Your brain consolidates memory during sleep — missing it costs marks.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="study.html">Study</a>
+      <a href="tools.html">Tools</a>
+      <a href="motivation.html">Motivation</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub &nbsp;·&nbsp; Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
